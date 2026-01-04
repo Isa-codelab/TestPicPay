@@ -4,7 +4,7 @@ namespace TestPicPay.DTOs
 {
     public class LoginRequest
     {
-         [Required]
+            [Required]
             [EmailAddress]
             public string Email { get; set; } = null!;
             
