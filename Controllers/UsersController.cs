@@ -22,7 +22,7 @@ namespace TestPicPay.Controllers
         [HttpPost]
         public async Task<IActionResult> AddUser( [FromBody] CreateUserDto dto)
         {
-           var createUser = _userService.CreateUserAsync(dto);
+           var createUser = await _userService.CreateUserAsync(dto);
            return Ok(createUser);
         }
        

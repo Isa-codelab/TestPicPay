@@ -1,6 +1,7 @@
 using TestPicPay.Utils;
 using TestPicPay.Models;
 using TestPicPay.Data;
+using Microsoft.EntityFrameworkCore;
 namespace TestPicPay.Services
 {
     public class UserService
@@ -12,7 +13,7 @@ namespace TestPicPay.Services
             _context = context;
         }
 
-        public async Task CreateUserAsync(CreateUserDto dto)
+        public async Task<User> CreateUserAsync(CreateUserDto dto)
         {
            //validações
            if(!DocumentValidator.IsValid(dto.Document))
@@ -25,12 +26,12 @@ namespace TestPicPay.Services
                 throw new ArgumentException("Invalid user type.");
             }
 
-           if(_context.User.Any(u => u.Document == dto.Document))
+           if( await _context.User.AnyAsync(u => u.Document == dto.Document))
             {
                  throw new ArgumentException("Document already in use.");
             }
 
-           if(_context.User.Any(u => u.Email == dto.Email))
+           if(await _context.User.AnyAsync(u => u.Email == dto.Email))
             {
                 throw new ArgumentException("Email already in use.");
             }
@@ -48,6 +49,8 @@ namespace TestPicPay.Services
 
             await _context.User.AddAsync(user);
             await _context.SaveChangesAsync();
+
+            return user;
 
         }
 
