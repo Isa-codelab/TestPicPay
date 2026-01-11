@@ -46,12 +46,14 @@ namespace TestPicPay.Services
             return true;
         }
 
-        public string GenerateToken( int id, string email)
+        public string GenerateToken( Guid id, string email)
         {
             var claims = new[]
             {
-                new Claim("id", id.ToString()),
-                new Claim("email", email),
+                new Claim(ClaimTypes.NameIdentifier, id.ToString()),
+                new Claim(JwtRegisteredClaimNames.Sub, id.ToString()),
+
+                new Claim(JwtRegisteredClaimNames.Email, email),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
             var jwtKey = _configuration["Jwt:Key"];
