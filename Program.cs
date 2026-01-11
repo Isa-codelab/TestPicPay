@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TestPicPay.Data;
 using TestPicPay.Services;
+using Swashbuckle.AspNetCore.Swagger;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,8 @@ builder.Services.AddDbContext<AppDbContext>(option =>
     );
 
 builder.Services.AddControllers();
+builder.Services.AddHttpClient();
+builder.Services.AddSwaggerGen();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 //builder.Services.AddOpenApi();
 
@@ -24,6 +27,11 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     //app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Test PicPay v1");
+    });
 }
 
 app.UseHttpsRedirection();
