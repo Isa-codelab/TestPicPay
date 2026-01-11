@@ -14,6 +14,7 @@ namespace TestPicPay.Services
         {
             _appDbContext = appDbContext;
             _notificationService = notificationService;
+            _authorizerService = authorizerService;
         }
 
         public async Task TransferAsync( Guid payerId, Guid payeeId, decimal value)
