@@ -25,8 +25,6 @@ namespace TestPicPay.Controllers
            var createUser = _userService.CreateUserAsync(dto);
            return Ok(createUser);
         }
-
-        
        
     }
 }
